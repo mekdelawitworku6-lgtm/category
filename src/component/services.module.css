@@ -1,0 +1,88 @@
+/* Wrapper for all cards */
+.service_warapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* First card (intro card) full width, left-aligned text */
+.service_cards:first-child {
+  background-color: #fffefe;
+  color: #010101;
+  text-align: left;
+  padding: 40px 30px;    /* extra left padding for alignment */
+  border-radius: 12px;
+  flex: 1 1 100%;        /* full width */
+}
+
+/* Heading inside first card */
+.service_cards:first-child .heading {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Title inside first card */
+.service_cards:first-child .title {
+  font-size: 28px;
+  margin: 0;
+}
+
+/* Span inside the title */
+.service_cards:first-child .title span {
+  color: #df8236; /* accent color matching icons */
+  font-weight: bold;
+}
+
+/* Other service cards side by side */
+.service_cards:not(:first-child) {
+  flex: 1 1 220px;       /* width for each card */
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  text-align: left;
+  border: solid #df8033;
+}
+
+/* Icon styling */
+.service_cards i {
+  font-size: 30px;
+  color: #df8033;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+/* Headings & paragraphs */
+.service_cards h3 {
+  margin: 10px 0;
+  font-size: 20px;
+}
+.service_cards p {
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+/* Shake animation keyframes */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  10% { transform: translateX(-3px); }
+  20% { transform: translateX(3px); }
+  30% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  50% { transform: translateX(-2px); }
+  60% { transform: translateX(2px); }
+  70% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+  90% { transform: translateX(0.5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Apply shake animation on hover for service cards (except first) */
+.service_cards:not(:first-child):hover {
+  animation: shake 0.5s ease-in-out;
+}
